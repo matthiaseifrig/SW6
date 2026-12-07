@@ -58,7 +58,7 @@ hängen an der einen Firma und sind für alle sichtbar. Beim CSV-Import für ein
 Person werden schon vorhandene Firmen ergänzt und zusätzlich in deren Pool
 aufgenommen; unter „Import & Dubletten → Adresspool zuweisen“ lassen sich
 vorhandene Firmen nach PLZ/Ort in einen Pool aufnehmen. **Meine Zahlen** zeigt Anrufe, erreicht, Termine,
-durchgeführt, Quoten und die Kennzahl (50 € je durchgeführtem Termin).
+durchgeführt, Quoten und die Termingelder.
 
 **Meine Termine (Werber/Makler):** „Bitte Ergebnis eintragen“ (vergangene,
 noch offene Termine), Heute, Demnächst, Erledigt. Pro Termin: Anrufen, Route,
@@ -68,6 +68,14 @@ Mitglied, 200 € Mitglied + Makler-Termin, 112,50 € nur Makler-Termin). Makle
 Abschluss? und Sparte (bAV, PKV, Immobilie, Geldanlage, Sonstiges). Abgesagt
 oder nicht angetroffen → Wiedervorlage in einer Woche bei der Person, die den
 Termin vereinbart hat; „von uns abgesagt“ zählt nicht gegen Pre-Sales.
+
+**Termingelder (nur Übersicht, keine Abrechnung):** Jedes Terminformular fragt
+„Wie vereinbart?“ – *Am Telefon* (50 €) oder *Vor Ort* (100 €), gespeichert als
+`channel` am Termin. Das Termingeld zählt für die Person, die den Termin
+vereinbart hat, sobald er als „durchgeführt“ eingetragen ist (Logik in
+`js/termingeld.js`). Alte Termine ohne Angabe: von Pre-Sales = Telefon, sonst
+vor Ort. Die Werber-Kennzahl (150 €/200 €/112,50 €) wird zusätzlich weiter
+angezeigt.
 
 **Kette an der Firma – wer hat was gemacht:** Auf der Firmen-Seite zeigt
 „Verlauf“ die Stationen ① Pre-Sales (Anrufe, terminiert von …, für …),
