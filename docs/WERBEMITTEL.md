@@ -29,3 +29,37 @@ Die Druckdateien (PDF) liegen nicht im Repository.
 
 - Den Flyer nach der Terminvereinbarung beim Unternehmer lassen.
 - Im Feld „Ihr Termin“ Datum, Uhrzeit und Experten direkt eintragen (mattes Papier, gut beschreibbar).
+
+## Roll-up – Standard-Design (Stand 07.12.2026)
+
+Variante **G3**, 85 × 200 cm, weiß, linksbündig:
+- Logo oben rechts, ohne Unterzeile, ohne zusätzliche Linie (das Logo hat seinen Strich bereits)
+- Claim: **Steuern sparen.** (fett) / Vermögen aufbauen. (light)
+- Spruch: „Scannen kostet nichts.“ / „Steuern schon.“ auf goldenem Pinselstrich
+- QR-Code (Nachtblau auf Weiß) mit „Beratung kostenfrei · Termin vereinbaren“
+- Nachtblauer Balken unten: mittelstand-beratung.com · kanzlei@mittelstand-beratung.com
+- Druckdatei: offen, erst mit der Druckerei-Vorlage
+
+## Sprüche-Fundus (gemerkt)
+
+Format: Zeile oben / **Text auf dem Pinselstrich**
+
+Unternehmer
+- Gewinn ist schön. / **Behalten ist schöner.**
+- Erfolgreich wirtschaften. / **Klug behalten.**
+- Weniger Steuern zahlen ist nicht unanständig. / **Es ist gute Planung.**
+- Wer spart, hat mehr. / **Wer plant, noch mehr.**
+
+Schmunzler (Roll-up / Veranstaltung)
+- Handy raus. / **Steuerlast runter.**
+- Schon gescannt? / **Ihr Nachbar schon.**
+- Foto machen ist erlaubt. / **Steuern sparen auch.**
+- Kurz stehen bleiben lohnt sich. / **Für Ihre Bilanz.**
+
+Schmunzler (Social-Media-Fassung)
+- Daumen hoch. / **Steuerlast runter.**
+- Schon einen Termin? / **Ihr Nachbar schon.**
+- Teilen ist erlaubt. / **Steuern sparen auch.**
+- Kurz anhalten lohnt sich. / **Für Ihre Bilanz.**
+
+Hinweis: keine Garantie-Aussagen („garantiert weniger Steuern“) verwenden.
