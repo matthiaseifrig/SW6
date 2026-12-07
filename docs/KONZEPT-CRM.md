@@ -46,7 +46,7 @@ Im `users`-Dokument gibt es dann zwei Ebenen:
 | Funktion | Macht | Trägt ein |
 |---|---|---|
 | **Pre-Sales** | Telefoniert kalt (North-Data-Adressen) und vereinbart Termine für Werber oder Makler. | Anruf (wann, mit wem, Ergebnis), Termin (für wen, wann). |
-| **BdSt-Werber** | Besucht Firmen und wirbt Mitglieder für den BdSt Bayern; vereinbart zusätzlich Steuer-Termine für Makler. | Termin durchgeführt, Mitglied gewonnen ja/nein, ggf. Makler-Termin. |
+| **Werber** | Besucht Firmen und wirbt Mitglieder für den BdSt Bayern; vereinbart zusätzlich Steuer-Termine für Makler. | Termin durchgeführt, Mitglied gewonnen ja/nein, ggf. Makler-Termin. |
 | **Makler** | Steuergeschäft aus bAV, PKV, Immobilien oder anderen Anlagen. | Termin durchgeführt, Abschluss ja/nein, Sparte. |
 
 Die Funktion `functions` setzt der owner in der App unter „Benutzer“. Das ist
@@ -136,7 +136,7 @@ angezeigt:
 
 ```
 ① Pre-Sales   Anna M.     3 Anrufe, zuletzt 04.11. – Termin vereinbart
-② BdSt-Werber Peter G.    Termin 12.11. 10:00 – durchgeführt – Mitglied: JA
+② Werber Peter G.    Termin 12.11. 10:00 – durchgeführt – Mitglied: JA
 ③ Makler      Matthias E. Termin 20.11. 14:00 (vereinbart von Peter G.)
                           – durchgeführt – Abschluss: JA, bAV
 ```
@@ -220,7 +220,7 @@ Zeitraum wählbar (Woche, Monat, Quartal, Jahr). Jede/r sieht die eigenen Zahlen
 | Rolle | Kennzahlen |
 |---|---|
 | **Pre-Sales** | Anrufe · erreicht (gesprochen) · Termine vereinbart · davon durchgeführt · abgesagt/verschoben · Quote *Termin je Anruf* · Quote *durchgeführt je vereinbart* · **Kennzahl: durchgeführte Termine × 50 € netto** |
-| **BdSt-Werber** | Termine wahrgenommen · Mitglieder gewonnen · Quote *Mitglied je Termin* · Makler-Termine vereinbart · davon durchgeführt · Kennzahl siehe offene Frage 4 |
+| **Werber** | Termine wahrgenommen · Mitglieder gewonnen · Quote *Mitglied je Termin* · Makler-Termine vereinbart · davon durchgeführt · Kennzahl siehe offene Frage 4 |
 | **Makler** | Termine wahrgenommen · Abschlüsse · Quote *Abschluss je Termin* · Abschlüsse je Sparte · Herkunft der Termine (Pre-Sales / Werber / eigene) |
 | **Gesamt (owner)** | Trichter: Firmen angerufen → Termin → durchgeführt → Mitglied → Makler-Termin → Abschluss; Vergleich je Person innerhalb der Rolle |
 

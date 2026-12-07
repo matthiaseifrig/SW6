@@ -3,7 +3,7 @@
 // Gesetzt vom Chef (owner) in der App unter "Benutzer".
 export const FUNCTIONS = [
   { key: "presales", label: "Pre-Sales" },
-  { key: "werber", label: "BdSt-Werber" },
+  { key: "werber", label: "Werber" },
   { key: "makler", label: "Makler" },
 ];
 

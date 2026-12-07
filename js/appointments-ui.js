@@ -1,9 +1,9 @@
-// "Meine Termine" (BdSt-Werber / Makler): Termine wahrnehmen, als
+// "Meine Termine" (Werber / Makler): Termine wahrnehmen, als
 // durchgefuehrt / verschoben / abgesagt eintragen, Ergebnis erfassen
 // (Mitglied gewonnen bzw. Abschluss + Sparte), Folgetermin Werber ->
 // Makler vereinbaren. Dazu die Auswertung "Termine & Ergebnisse".
-import { getAppointmentsFor, updateAppointment, createAppointment, fsIncrement, fsArrayUnion, FsTimestamp } from "./data-store.js?v=20261120a";
-import { periodStart, toDate, deDate, esc, todayIso, addDaysIso, TYPE_LABELS, STATUS_LABELS, telHref, loadUsers } from "./calls-ui.js?v=20261120a";
+import { getAppointmentsFor, updateAppointment, createAppointment, fsIncrement, fsArrayUnion, FsTimestamp } from "./data-store.js?v=20261207a";
+import { periodStart, toDate, deDate, esc, todayIso, addDaysIso, TYPE_LABELS, STATUS_LABELS, telHref, loadUsers } from "./calls-ui.js?v=20261207a";
 
 // Kennzahlen Werber (nur Uebersicht, keine Abrechnung) - wie bisher in
 // der App und im BdSt-Vertriebscockpit hinterlegt.
