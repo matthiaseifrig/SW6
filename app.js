@@ -2,7 +2,7 @@
  * Login/Daten: Firebase (Authentication + Firestore).
  * Geokodierung via OpenStreetMap Nominatim, Routing/Distanzmatrix via OSRM (project-osrm.org).
  */
-import { onAuthChange, login, logout, ensureUserDoc } from "./js/firebase-app.js?v=20261207a";
+import { onAuthChange, login, logout, ensureUserDoc } from "./js/firebase-app.js?v=20261207b";
 import {
   subscribeCustomers,
   addCustomer,
@@ -36,9 +36,9 @@ import {
   rebuildKeysAndPools,
   excludeFirms,
   restoreFirms,
-} from "./js/data-store.js?v=20261207a";
-import { FUNCTIONS, functionLabel, normalizeFunctions } from "./js/roles.js?v=20261207a";
-import { parseNorthDataCsv, decodeCsvBytes } from "./js/northdata-import.js?v=20261207a";
+} from "./js/data-store.js?v=20261207b";
+import { FUNCTIONS, functionLabel, normalizeFunctions } from "./js/roles.js?v=20261207b";
+import { parseNorthDataCsv, decodeCsvBytes } from "./js/northdata-import.js?v=20261207b";
 import {
   initCalls,
   onCustomersChanged,
@@ -48,11 +48,11 @@ import {
   buildFirmActivitySection,
   firmStatusHtml,
   callFirm,
-} from "./js/calls-ui.js?v=20261207a";
-import { initAppointments, onEnterApptView, renderApptStats, refreshTileCount } from "./js/appointments-ui.js?v=20261207a";
-import { buildIndex, addToIndex, findMatches, findDuplicateGroups, buildDedupKeys } from "./js/dedup.js?v=20261207a";
-import { pickSaying } from "./js/sayings.js?v=20261207a";
-import { TAG_OPTIONS } from "./js/tags.js?v=20261207a";
+} from "./js/calls-ui.js?v=20261207b";
+import { initAppointments, onEnterApptView, renderApptStats, refreshTileCount } from "./js/appointments-ui.js?v=20261207b";
+import { buildIndex, addToIndex, findMatches, findDuplicateGroups, buildDedupKeys } from "./js/dedup.js?v=20261207b";
+import { pickSaying } from "./js/sayings.js?v=20261207b";
+import { TAG_OPTIONS } from "./js/tags.js?v=20261207b";
 
 const NOMINATIM_URL = "https://nominatim.openstreetmap.org/search";
 const OSRM_TABLE_URL = "https://router.project-osrm.org/table/v1/driving/";

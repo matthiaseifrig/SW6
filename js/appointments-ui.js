@@ -2,8 +2,9 @@
 // durchgefuehrt / verschoben / abgesagt eintragen, Ergebnis erfassen
 // (Mitglied gewonnen bzw. Abschluss + Sparte), Folgetermin Werber ->
 // Makler vereinbaren. Dazu die Auswertung "Termine & Ergebnisse".
-import { getAppointmentsFor, updateAppointment, createAppointment, fsIncrement, fsArrayUnion, FsTimestamp } from "./data-store.js?v=20261207a";
-import { periodStart, toDate, deDate, esc, todayIso, addDaysIso, TYPE_LABELS, STATUS_LABELS, telHref, loadUsers } from "./calls-ui.js?v=20261207a";
+import { getAppointmentsFor, getAppointmentsSetBy, updateAppointment, createAppointment, fsIncrement, fsArrayUnion, FsTimestamp } from "./data-store.js?v=20261207b";
+import { periodStart, toDate, deDate, esc, todayIso, addDaysIso, TYPE_LABELS, STATUS_LABELS, telHref, loadUsers } from "./calls-ui.js?v=20261207b";
+import { sumTermingeld, channelButtons, TERMINGELD_HINT, CHANNEL_TEXT, apptChannel } from "./termingeld.js?v=20261207b";
 
 // Kennzahlen Werber (nur Uebersicht, keine Abrechnung) - wie bisher in
 // der App und im BdSt-Vertriebscockpit hinterlegt.
@@ -189,7 +190,7 @@ function openCard(a) {
     '<p class="appt-when">' + esc(deDate(a.date)) + (a.time ? ", " + esc(a.time) + " Uhr" : "") + "</p>" +
     '<p class="call-people">' +
     (a.contactName ? "<strong>Ansprechpartner:</strong> " + esc(a.contactName) + "<br>" : "") +
-    "<strong>Vereinbart von:</strong> " + esc(a.setByName || "?") +
+    "<strong>Vereinbart von:</strong> " + esc(a.setByName || "?") + " (" + esc(CHANNEL_TEXT[apptChannel(a)]) + ")" +
     (ctx.state.role === "owner" ? " · <strong>für:</strong> " + esc(a.forName || "?") : "") +
     "</p>";
   card.appendChild(head);
@@ -356,6 +357,11 @@ async function renderDoneForm(area) {
       '<div class="call-field-row"><label class="call-field"><span>Datum</span><input type="date" id="fu-date" min="' + todayIso() + '"></label>' +
         '<label class="call-field"><span>Uhrzeit</span><input type="time" id="fu-time" step="900"></label></div>'
     );
+    const chStep = document.createElement("p");
+    chStep.className = "call-step";
+    chStep.textContent = "Wie vereinbart?";
+    fuBox.appendChild(chStep);
+    channelButtons(fuBox, (c) => (sel.fuChannel = c));
   } else {
     step(form, "1. Abschluss?");
     const spBox = document.createElement("div");
@@ -394,6 +400,7 @@ async function renderDoneForm(area) {
         const d = form.querySelector("#fu-date").value;
         const t = form.querySelector("#fu-time").value;
         if (!sel.fuForUid || !d || !t) return showMsg("Bitte Makler, Datum und Uhrzeit für den Folgetermin angeben.", true);
+        if (!sel.fuChannel) return showMsg("Bitte wählen: Makler-Termin am Telefon oder vor Ort vereinbart.", true);
         sel.fuDate = d;
         sel.fuTime = t;
       }
@@ -439,6 +446,7 @@ async function renderDoneForm(area) {
             setByUid: user.uid,
             setByName: user.name || user.email,
             setByFunction: "werber",
+            channel: sel.fuChannel,
           }
         );
         msg += " Makler-Termin am " + deDate(sel.fuDate) + " für " + sel.fuForName + " eingetragen.";
@@ -592,13 +600,17 @@ export async function renderApptStats() {
   const grid = els["appt-stat-grid"];
   grid.innerHTML = '<p class="hint">Lade Zahlen …</p>';
   try {
-    const all = await getAppointmentsFor(isOwner ? null : me().uid);
+    const [all, setByAll] = await Promise.all([getAppointmentsFor(isOwner ? null : me().uid), getAppointmentsSetBy(isOwner ? null : me().uid)]);
     const from = periodStart(ap.period);
     // Zeitraum nach Termindatum
-    const list = all.filter((a) => {
+    const inPeriod = (a) => {
       const d = toDate(a.at) || (a.date ? new Date(a.date + "T12:00:00") : null);
       return d && d >= from && d <= new Date(Date.now() + 1000);
-    });
+    };
+    const list = all.filter(inPeriod);
+    // Termingelder: fuer Termine, die ich (bzw. beim Admin: alle) vereinbart habe
+    const setBy = setByAll.filter(inPeriod);
+    const tg = sumTermingeld(setBy);
     const s = sumAppts(list);
     const showBdst = isOwner || f.includes("werber");
     const showMakler = isOwner || f.includes("makler");
@@ -628,23 +640,35 @@ export async function renderApptStats() {
       k.innerHTML = '<div class="stat-value">' + esc(euro(s.kennzahl)) + '</div><div class="stat-label">Kennzahl Werber (netto) · 150 € Mitglied, 200 € Mitglied + Makler-Termin</div>';
       grid.appendChild(k);
     }
+    if (showBdst || setByAll.length) {
+      const t = document.createElement("div");
+      t.className = "stat-tile static wide";
+      t.innerHTML =
+        '<div class="stat-value">' + esc(euro(tg.sum)) + '</div><div class="stat-label">Termingelder (netto)' + (isOwner ? " · alle Personen" : "") +
+        " · " + tg.vorort + " vor Ort, " + tg.telefon + " am Telefon · " + esc(TERMINGELD_HINT) + "</div>";
+      grid.appendChild(t);
+    }
 
     els["appt-table-wrap"].classList.toggle("hidden", !isOwner);
     if (isOwner) {
       const people = new Map();
       list.forEach((a) => {
-        if (!people.has(a.forUid)) people.set(a.forUid, { name: a.forName, list: [] });
+        if (!people.has(a.forUid)) people.set(a.forUid, { name: a.forName, list: [], setBy: [] });
         people.get(a.forUid).list.push(a);
+      });
+      setBy.forEach((a) => {
+        if (!people.has(a.setByUid)) people.set(a.setByUid, { name: a.setByName, list: [], setBy: [] });
+        people.get(a.setByUid).setBy.push(a);
       });
       const body = els["appt-table-body"];
       body.innerHTML = "";
-      if (!people.size) body.innerHTML = '<tr><td colspan="7" class="hint">Im gewählten Zeitraum keine Termine.</td></tr>';
+      if (!people.size) body.innerHTML = '<tr><td colspan="8" class="hint">Im gewählten Zeitraum keine Termine.</td></tr>';
       people.forEach((p) => {
         const x = sumAppts(p.list);
         const quote = x.bdst ? pct(x.memberQuote) : x.makler ? pct(x.dealQuote) : "–";
         const tr = document.createElement("tr");
         tr.innerHTML =
-          "<td>" + esc(p.name || "?") + "</td><td>" + x.done + "</td><td>" + x.members + "</td><td>" + x.fu + "</td><td>" + x.deals + "</td><td>" + esc(quote) + "</td><td>" + esc(euro(x.kennzahl)) + "</td>";
+          "<td>" + esc(p.name || "?") + "</td><td>" + x.done + "</td><td>" + x.members + "</td><td>" + x.fu + "</td><td>" + x.deals + "</td><td>" + esc(quote) + "</td><td>" + esc(euro(x.kennzahl)) + "</td><td>" + esc(euro(sumTermingeld(p.setBy).sum)) + "</td>";
         body.appendChild(tr);
       });
     }

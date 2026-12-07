@@ -14,7 +14,8 @@ import {
   assignFirms,
   listUsers,
   inPoolOf,
-} from "./data-store.js?v=20261207a";
+} from "./data-store.js?v=20261207b";
+import { sumTermingeld, channelButtons, TERMINGELD_HINT } from "./termingeld.js?v=20261207b";
 
 let ctx = null;
 const els = {};
@@ -46,7 +47,7 @@ const STATUS_LABELS = {
   abgesagt: "abgesagt",
   nicht_angetroffen: "nicht angetroffen",
 };
-export const KENNZAHL_PRESALES = 50;
+export const KENNZAHL_PRESALES = 50; // = Termingeld Telefon (siehe termingeld.js)
 export { periodStart, toDate, deDate, deDateTime, esc, todayIso, addDaysIso, TYPE_LABELS, STATUS_LABELS, telHref, loadUsers };
 
 const esc = (s) =>
@@ -587,11 +588,13 @@ async function renderAppointmentForm(area) {
     '<div class="call-field-row"><label class="call-field"><span>Datum</span><input type="date" id="appt-date" min="' + todayIso() + '"></label>' +
     '<label class="call-field"><span>Uhrzeit</span><input type="time" id="appt-time" step="900"></label></div>' +
     '<label class="call-field"><span>Ansprechpartner vor Ort</span><input type="text" id="appt-contact" value="' + esc(spokeWith()) + '"></label>' +
+    '<p class="call-step">4. Wie vereinbart?</p><div id="appt-channel"></div>' +
     '<div class="call-subform-actions"><button type="button" class="primary big-btn" id="appt-save">Termin speichern</button>' +
     '<button type="button" class="link-btn" id="appt-cancel">Zurück</button></div>';
   area.appendChild(form);
 
-  const sel = { type: null, forUid: null, forName: null };
+  const sel = { type: null, forUid: null, forName: null, channel: null };
+  channelButtons(form.querySelector("#appt-channel"), (c) => (sel.channel = c));
   const typeRow = form.querySelector("#appt-type");
   const forRow = form.querySelector("#appt-for");
   Object.entries(TYPE_LABELS).forEach(([key, label]) => {
@@ -637,6 +640,7 @@ async function renderAppointmentForm(area) {
     if (!sel.type) return showMsg("Bitte wählen: BdSt-Mitgliedschaft oder Steuerthema.", true);
     if (!sel.forUid) return showMsg("Bitte wählen, für wen der Termin ist.", true);
     if (!date || !time) return showMsg("Bitte Datum und Uhrzeit eintragen.", true);
+    if (!sel.channel) return showMsg("Bitte wählen: am Telefon oder vor Ort vereinbart.", true);
     const firm = call.current;
     setBusy(true);
     try {
@@ -650,6 +654,7 @@ async function renderAppointmentForm(area) {
         setByUid: ctx.state.user.uid,
         setByName: ctx.state.user.name || ctx.state.user.email,
         setByFunction: (ctx.state.functions || []).includes("presales") ? "presales" : (ctx.state.functions || [])[0] || "",
+        channel: sel.channel,
       });
       await saveCall({ result: "termin", appointmentId: apptId }, "Termin am " + deDate(date) + " um " + time + " Uhr für " + sel.forName);
     } catch (err) {
@@ -770,7 +775,7 @@ function summarize(calls, allAppts) {
     open,
     quote: calls.length ? appts.length / calls.length : 0,
     doneQuote: appts.length ? done / appts.length : 0,
-    kennzahl: done * KENNZAHL_PRESALES,
+    kennzahl: sumTermingeld(appts).sum,
   };
 }
 
@@ -815,7 +820,7 @@ export async function renderPresalesStats() {
     });
     const k = document.createElement("div");
     k.className = "stat-tile static wide";
-    k.innerHTML = '<div class="stat-value">' + esc(euro(s.kennzahl)) + '</div><div class="stat-label">Kennzahl (netto) · ' + KENNZAHL_PRESALES + " € je durchgeführtem Termin</div>";
+    k.innerHTML = '<div class="stat-value">' + esc(euro(s.kennzahl)) + '</div><div class="stat-label">Termingelder (netto) · ' + esc(TERMINGELD_HINT) + "</div>";
     grid.appendChild(k);
 
     // Admin: je Person

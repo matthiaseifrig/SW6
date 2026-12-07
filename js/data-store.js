@@ -21,10 +21,10 @@ import {
   Timestamp,
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
-import { db } from "./firebase-app.js?v=20261207a";
-import { buildAddressMeta } from "./address-utils.js?v=20261207a";
-import { normalizeFunctions } from "./roles.js?v=20261207a";
-import { buildDedupKeys, fillEmptyFields } from "./dedup.js?v=20261207a";
+import { db } from "./firebase-app.js?v=20261207b";
+import { buildAddressMeta } from "./address-utils.js?v=20261207b";
+import { normalizeFunctions } from "./roles.js?v=20261207b";
+import { buildDedupKeys, fillEmptyFields } from "./dedup.js?v=20261207b";
 
 const CUSTOMERS = "customers";
 const FINANCIALS_DOC = "summary";
@@ -715,7 +715,7 @@ export async function logCall(firm, { result, spokeWith, note, callback, appoint
 
 // Termin vereinbaren (von Pre-Sales oder Werber fuer eine/n Kolleg:in).
 // type: "bdst" (Mitgliedschaft) | "makler" (Steuerthema)
-export async function createAppointment(firm, { type, forUid, forName, date, time, contactName, setByUid, setByName, setByFunction }) {
+export async function createAppointment(firm, { type, forUid, forName, date, time, contactName, setByUid, setByName, setByFunction, channel }) {
   const when = new Date(date + "T" + (time || "09:00") + ":00");
   const ref = await addDoc(collection(db, APPOINTMENTS), {
     customerId: firm.id,
@@ -728,6 +728,7 @@ export async function createAppointment(firm, { type, forUid, forName, date, tim
     setByUid,
     setByName,
     setByFunction: setByFunction || "",
+    channel: channel || "",
     forUid,
     forName,
     at: Timestamp.fromDate(when),
