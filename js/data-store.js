@@ -21,10 +21,10 @@ import {
   Timestamp,
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
-import { db } from "./firebase-app.js?v=20261120a";
-import { buildAddressMeta } from "./address-utils.js?v=20261120a";
-import { normalizeFunctions } from "./roles.js?v=20261120a";
-import { buildDedupKeys, fillEmptyFields } from "./dedup.js?v=20261120a";
+import { db } from "./firebase-app.js?v=20261207a";
+import { buildAddressMeta } from "./address-utils.js?v=20261207a";
+import { normalizeFunctions } from "./roles.js?v=20261207a";
+import { buildDedupKeys, fillEmptyFields } from "./dedup.js?v=20261207a";
 
 const CUSTOMERS = "customers";
 const FINANCIALS_DOC = "summary";

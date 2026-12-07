@@ -71,7 +71,7 @@ Termin vereinbart hat; „von uns abgesagt“ zählt nicht gegen Pre-Sales.
 
 **Kette an der Firma – wer hat was gemacht:** Auf der Firmen-Seite zeigt
 „Verlauf“ die Stationen ① Pre-Sales (Anrufe, terminiert von …, für …),
-② BdSt-Werber (Termin und Aufnahme durch …), ③ Makler (Termin nach Aufnahme
+② Werber (Termin und Aufnahme durch …), ③ Makler (Termin nach Aufnahme
 vereinbart von … für …, Abschluss/Sparte), darunter alle Einträge. In Suche und
 Listen stehen dieselben Angaben als Plaketten („Terminiert: …“, „Aufnahme: …“,
 „Makler-Termin: … → …“, „Kunde · Sparte“).
@@ -119,7 +119,7 @@ Login und alle Kunden-/Besuchsdaten laufen über ein Firebase-Projekt
   Zuordnungen aktualisieren“ ausführen.
 - Wer einen Termin vereinbart bekommt, wird automatisch in den Pool der Firma
   aufgenommen (sonst könnte er sie nicht sehen).
-- **Funktionen** (Pre-Sales, BdSt-Werber, Makler – auch mehrere) und den
+- **Funktionen** (Pre-Sales, Werber, Makler – auch mehrere) und den
   Anzeigenamen setzt „owner“ direkt in der App im Bereich **„Benutzer“**. Eine
   Person erscheint dort, sobald sie sich einmal angemeldet hat.
 - Eine Person mit der Rolle **„owner“** sieht im Dashboard bei „Alle Firmen

@@ -14,7 +14,7 @@ import {
   assignFirms,
   listUsers,
   inPoolOf,
-} from "./data-store.js?v=20261120a";
+} from "./data-store.js?v=20261207a";
 
 let ctx = null;
 const els = {};
@@ -960,7 +960,7 @@ function renderChain(ol, meta, calls, appts) {
   });
   if (!bdst.length && meta.membershipSigned) l2.push("Mitglied" + (meta.memberWonBy ? " – Aufnahme durch <strong>" + esc(meta.memberWonBy) + "</strong>" : " (aus Besuch)"));
   if (!l2.length) l2.push('<span class="hint">Noch kein BdSt-Termin.</span>');
-  step("2", "BdSt-Werber · Termin und Aufnahme", l2, meta.membershipSigned ? "done" : bdst.length ? "active" : "");
+  step("2", "Werber · Termin und Aufnahme", l2, meta.membershipSigned ? "done" : bdst.length ? "active" : "");
 
   // ③ Termin nach Aufnahme (Makler)
   const l3 = [];

@@ -863,8 +863,6 @@ a { color: var(--brand-blue); }
 .brand-text .kennung { color: #aab8ca; }
 .topbar h1 { font-size: 1.9rem; line-height: 1.2; font-weight: 700; margin: 0; color: #fff; }
 .topbar .subtitle { color: #aab8ca; opacity: 1; font-size: 0.95rem; margin: 0; }
-.partner-badge { background: #fff; padding: 0.35rem 0.5rem; line-height: 0; flex: none; }
-.partner-badge img { height: 46px; width: auto; display: block; }
 .topbar-inner { border-bottom: 1px solid #2e4866; }
 .user-bar {
   margin: 0 auto;
@@ -882,7 +880,6 @@ button.ghost:hover { background: rgba(255, 255, 255, 0.1); }
   .brand-logo { width: 72px; height: 72px; }
   .brand-text .kennung, .topbar .subtitle { display: none; }
   .topbar h1 { font-size: 1.25rem; }
-  .partner-badge img { height: 30px; }
   .user-bar { gap: 0.5rem 0.75rem; font-size: 0.85rem; }
   .tile { min-height: 0; padding: 1.1rem 1.25rem; }
   .tile-label { font-size: 1.3rem; }

@@ -2,7 +2,7 @@
  * Login/Daten: Firebase (Authentication + Firestore).
  * Geokodierung via OpenStreetMap Nominatim, Routing/Distanzmatrix via OSRM (project-osrm.org).
  */
-import { onAuthChange, login, logout, ensureUserDoc } from "./js/firebase-app.js?v=20261120a";
+import { onAuthChange, login, logout, ensureUserDoc } from "./js/firebase-app.js?v=20261207a";
 import {
   subscribeCustomers,
   addCustomer,
@@ -36,9 +36,9 @@ import {
   rebuildKeysAndPools,
   excludeFirms,
   restoreFirms,
-} from "./js/data-store.js?v=20261120a";
-import { FUNCTIONS, functionLabel, normalizeFunctions } from "./js/roles.js?v=20261120a";
-import { parseNorthDataCsv, decodeCsvBytes } from "./js/northdata-import.js?v=20261120a";
+} from "./js/data-store.js?v=20261207a";
+import { FUNCTIONS, functionLabel, normalizeFunctions } from "./js/roles.js?v=20261207a";
+import { parseNorthDataCsv, decodeCsvBytes } from "./js/northdata-import.js?v=20261207a";
 import {
   initCalls,
   onCustomersChanged,
@@ -48,11 +48,11 @@ import {
   buildFirmActivitySection,
   firmStatusHtml,
   callFirm,
-} from "./js/calls-ui.js?v=20261120a";
-import { initAppointments, onEnterApptView, renderApptStats, refreshTileCount } from "./js/appointments-ui.js?v=20261120a";
-import { buildIndex, addToIndex, findMatches, findDuplicateGroups, buildDedupKeys } from "./js/dedup.js?v=20261120a";
-import { pickSaying } from "./js/sayings.js?v=20261120a";
-import { TAG_OPTIONS } from "./js/tags.js?v=20261120a";
+} from "./js/calls-ui.js?v=20261207a";
+import { initAppointments, onEnterApptView, renderApptStats, refreshTileCount } from "./js/appointments-ui.js?v=20261207a";
+import { buildIndex, addToIndex, findMatches, findDuplicateGroups, buildDedupKeys } from "./js/dedup.js?v=20261207a";
+import { pickSaying } from "./js/sayings.js?v=20261207a";
+import { TAG_OPTIONS } from "./js/tags.js?v=20261207a";
 
 const NOMINATIM_URL = "https://nominatim.openstreetmap.org/search";
 const OSRM_TABLE_URL = "https://router.project-osrm.org/table/v1/driving/";
@@ -1204,7 +1204,7 @@ function renderHome() {
 
 // Kachel "Handbuch": fuehrt direkt zum Handbuch der eigenen Funktion.
 // Admin oder mehrere Funktionen -> Uebersicht mit allen passenden.
-const HANDBOOKS = { presales: "Pre-Sales", werber: "BdSt-Werber", makler: "Makler" };
+const HANDBOOKS = { presales: "Pre-Sales", werber: "Werber", makler: "Makler" };
 function updateHandbookTile(isOwner) {
   const el = document.getElementById("tile-handbuch");
   if (!el) return;
@@ -1214,7 +1214,7 @@ function updateHandbookTile(isOwner) {
   document.getElementById("tile-handbuch-sub").textContent = single
     ? "Handbuch " + HANDBOOKS[own[0]] + " – Schritt für Schritt"
     : isOwner
-      ? "Pre-Sales, BdSt-Werber und Makler"
+      ? "Pre-Sales, Werber und Makler"
       : "Schritt für Schritt erklärt";
 }
 
