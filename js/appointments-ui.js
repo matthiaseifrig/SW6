@@ -2,9 +2,9 @@
 // durchgefuehrt / verschoben / abgesagt eintragen, Ergebnis erfassen
 // (Mitglied gewonnen bzw. Abschluss + Sparte), Folgetermin Werber ->
 // Makler vereinbaren. Dazu die Auswertung "Termine & Ergebnisse".
-import { getAppointmentsFor, getAppointmentsSetBy, updateAppointment, createAppointment, fsIncrement, fsArrayUnion, FsTimestamp } from "./data-store.js?v=20261207b";
-import { periodStart, toDate, deDate, esc, todayIso, addDaysIso, TYPE_LABELS, STATUS_LABELS, telHref, loadUsers } from "./calls-ui.js?v=20261207b";
-import { sumTermingeld, channelButtons, TERMINGELD_HINT, CHANNEL_TEXT, apptChannel } from "./termingeld.js?v=20261207b";
+import { getAppointmentsFor, getAppointmentsSetBy, updateAppointment, createAppointment, fsIncrement, fsArrayUnion, FsTimestamp } from "./data-store.js?v=20261230a";
+import { periodStart, toDate, deDate, esc, todayIso, addDaysIso, TYPE_LABELS, STATUS_LABELS, telHref, loadUsers } from "./calls-ui.js?v=20261230a";
+import { sumTermingeld, channelButtons, TERMINGELD_HINT, CHANNEL_TEXT, apptChannel } from "./termingeld.js?v=20261230a";
 
 // Kennzahlen Werber (nur Uebersicht, keine Abrechnung) - wie bisher in
 // der App und im BdSt-Vertriebscockpit hinterlegt.

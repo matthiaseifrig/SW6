@@ -335,6 +335,19 @@ python3 scripts/convert_excel.py /pfad/zur/neuen/Jubilare_BdSt.xlsx
 
 Das Skript überschreibt beide Dateien im `data/`-Ordner.
 
+## Buchungslink (Calendly) mit UTM-Kennung
+
+Alle Termine laufen über **einen** Calendly-Link (den des Admins). Jede Person bekommt daraus unter
+**Mein Buchungslink** ihren eigenen Link mit UTM-Parametern, damit in Calendly sichtbar ist, wer den Termin gebracht hat
+(Calendly: Kalender → Filter → „Tracking IDs“, CSV-Export). Keine Schnittstelle, kein Webhook; nur Links.
+
+- Einrichten: Admin trägt unter **Benutzer** bei seinem eigenen Eintrag den Calendly-Link ein (`users/{uid}.calendlyUrl`).
+- Kennung je Person: `utm_source` = Feld „Kennung im Buchungslink“ (`users/{uid}.utmSource`), sonst automatisch aus dem Namen (z. B. `walter-fischer`).
+- `utm_medium` = Weg (`signatur`, `link`, `qr`, `email`, `whatsapp`, `sms`, `crm`), `utm_campaign` = `gbvm-partner`,
+  `utm_term` = Funktion (`presales`, `werber`, `makler`), `utm_content` = Firma (nur bei „Buchungslink senden“ auf der Firmenseite).
+- „Buchungslink senden“ füllt Name und E-Mail des Kunden vor (Calendly-Parameter `name`, `email`).
+- Code: `js/calendly.js`.
+
 ## Handbücher im CRM
 
 Die Handbücher liegen im Ordner `handbuch/` und gehören zum CRM:
