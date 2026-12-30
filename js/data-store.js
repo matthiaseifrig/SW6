@@ -21,10 +21,10 @@ import {
   Timestamp,
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
-import { db } from "./firebase-app.js?v=20261207b";
-import { buildAddressMeta } from "./address-utils.js?v=20261207b";
-import { normalizeFunctions } from "./roles.js?v=20261207b";
-import { buildDedupKeys, fillEmptyFields } from "./dedup.js?v=20261207b";
+import { db } from "./firebase-app.js?v=20261230a";
+import { buildAddressMeta } from "./address-utils.js?v=20261230a";
+import { normalizeFunctions } from "./roles.js?v=20261230a";
+import { buildDedupKeys, fillEmptyFields } from "./dedup.js?v=20261230a";
 
 const CUSTOMERS = "customers";
 const FINANCIALS_DOC = "summary";
@@ -456,12 +456,16 @@ export async function listUsers() {
 // Name und Funktionen (presales/werber/makler) einer Person setzen - nur
 // "owner" (siehe firestore.rules). Rolle und financialsAccess bleiben
 // bewusst Sache der Firebase-Konsole.
-export async function updateUserProfile(uid, { name, functions, financialsAccess }) {
-  await updateDoc(doc(db, "users", uid), {
+export async function updateUserProfile(uid, { name, functions, financialsAccess, utmSource, calendlyUrl }) {
+  const data = {
     name: String(name || "").trim(),
     functions: normalizeFunctions(functions),
     financialsAccess: Boolean(financialsAccess),
-  });
+  };
+  // Buchungslink (Calendly), siehe js/calendly.js
+  if (utmSource !== undefined) data.utmSource = String(utmSource || "").trim().slice(0, 60);
+  if (calendlyUrl !== undefined) data.calendlyUrl = String(calendlyUrl || "").trim();
+  await updateDoc(doc(db, "users", uid), data);
 }
 
 

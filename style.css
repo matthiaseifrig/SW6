@@ -1422,3 +1422,22 @@ footer .data-notice,
   .pf-notes { margin-top: 4pt; color: #666; }
   @page { margin: 14mm 12mm; }
 }
+
+/* ---------- Buchungslink (Calendly) ---------- */
+#terminlink-body { display: grid; gap: 1rem; }
+#terminlink-body > p { margin: 0; font-size: 1.1rem; max-width: 60ch; }
+.cal-card { background: #fff; border: 1px solid var(--color-border); border-top: 3px solid var(--brand-gold); padding: 1rem 1.25rem; display: grid; gap: 0.6rem; }
+.cal-card h3 { margin: 0; color: var(--brand-navy); font-size: 1.2rem; }
+.cal-card .hint { margin: 0; }
+.cal-link { display: block; padding: 0.7rem 0.8rem; background: var(--surface-alt, #f3f5f8); border: 1px solid var(--color-border); font-size: 0.95rem; word-break: break-all; user-select: all; }
+.cal-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.cal-actions button { min-height: 48px; font-size: 1.05rem; padding: 0.5rem 1.1rem; }
+.cal-qr svg { width: 220px; height: 220px; display: block; background: #fff; }
+.cal-table { width: 100%; border-collapse: collapse; }
+.cal-table th, .cal-table td { text-align: left !important; padding: 0.5rem 0.6rem 0.5rem 0; border-bottom: 1px solid var(--color-border); }
+.cal-send { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin: 0.8rem 0; }
+.cal-send button { min-height: 56px; font-size: 1.05rem; }
+.cal-qr-details summary { cursor: pointer; font-weight: 600; padding: 0.5rem 0; }
+.cal-alt { margin: 0.6rem 0 0; }
+.cal-alt .link-btn { font-size: inherit; padding: 0; }
+@media print { #terminlink-panel, #cal-overlay { display: none !important; } }

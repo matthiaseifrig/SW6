@@ -2,7 +2,7 @@
  * Login/Daten: Firebase (Authentication + Firestore).
  * Geokodierung via OpenStreetMap Nominatim, Routing/Distanzmatrix via OSRM (project-osrm.org).
  */
-import { onAuthChange, login, logout, ensureUserDoc } from "./js/firebase-app.js?v=20261207b";
+import { onAuthChange, login, logout, ensureUserDoc } from "./js/firebase-app.js?v=20261230a";
 import {
   subscribeCustomers,
   addCustomer,
@@ -36,9 +36,9 @@ import {
   rebuildKeysAndPools,
   excludeFirms,
   restoreFirms,
-} from "./js/data-store.js?v=20261207b";
-import { FUNCTIONS, functionLabel, normalizeFunctions } from "./js/roles.js?v=20261207b";
-import { parseNorthDataCsv, decodeCsvBytes } from "./js/northdata-import.js?v=20261207b";
+} from "./js/data-store.js?v=20261230a";
+import { FUNCTIONS, functionLabel, normalizeFunctions } from "./js/roles.js?v=20261230a";
+import { parseNorthDataCsv, decodeCsvBytes } from "./js/northdata-import.js?v=20261230a";
 import {
   initCalls,
   onCustomersChanged,
@@ -48,11 +48,12 @@ import {
   buildFirmActivitySection,
   firmStatusHtml,
   callFirm,
-} from "./js/calls-ui.js?v=20261207b";
-import { initAppointments, onEnterApptView, renderApptStats, refreshTileCount } from "./js/appointments-ui.js?v=20261207b";
-import { buildIndex, addToIndex, findMatches, findDuplicateGroups, buildDedupKeys } from "./js/dedup.js?v=20261207b";
-import { pickSaying } from "./js/sayings.js?v=20261207b";
-import { TAG_OPTIONS } from "./js/tags.js?v=20261207b";
+} from "./js/calls-ui.js?v=20261230a";
+import { initAppointments, onEnterApptView, renderApptStats, refreshTileCount } from "./js/appointments-ui.js?v=20261230a";
+import { buildIndex, addToIndex, findMatches, findDuplicateGroups, buildDedupKeys } from "./js/dedup.js?v=20261230a";
+import { pickSaying } from "./js/sayings.js?v=20261230a";
+import { TAG_OPTIONS } from "./js/tags.js?v=20261230a";
+import { initCalendly, initCalendlyOverlay, renderTerminlinkView, openSendDialog, resetCalendlyCache, isCalendlyUrl, partnerSource } from "./js/calendly.js?v=20261230a";
 
 const NOMINATIM_URL = "https://nominatim.openstreetmap.org/search";
 const OSRM_TABLE_URL = "https://router.project-osrm.org/table/v1/driving/";
@@ -113,6 +114,8 @@ function init() {
     canCall: () => state.role === "owner" || state.functions.includes("presales"),
   });
   initAppointments({ state, navigate, currentView, toast });
+  initCalendly({ state, toast, listUsers });
+  initCalendlyOverlay();
   onAuthChange(handleAuthChange);
 }
 
@@ -1091,6 +1094,7 @@ const VIEW_TITLES = {
   home: "",
   anrufen: "Anrufen",
   termine: "Meine Termine",
+  terminlink: "Mein Buchungslink",
   suche: "Firma suchen",
   neu: "Neue Firma",
   tour: "Tour planen",
@@ -1145,6 +1149,7 @@ function renderView() {
     const cameBack = lastRenderedView === "firma" && typeof state.returnScroll === "number";
     window.scrollTo(0, cameBack ? state.returnScroll : 0);
     if (view === "benutzer") renderUsersList();
+    if (view === "terminlink") renderTerminlinkView();
     if (view === "anrufen") onEnterCallView();
     if (view === "zahlen") {
       renderPresalesStats();
@@ -1170,7 +1175,7 @@ function renderView() {
 function visibleTiles() {
   const f = state.functions;
   if (state.role === "owner") return null; // alle
-  const set = new Set(["suche", "neu", "zahlen", "handbuch"]);
+  const set = new Set(["suche", "neu", "zahlen", "handbuch", "terminlink"]);
   if (f.includes("presales")) set.add("anrufen");
   if (f.includes("werber") || f.includes("makler") || !f.length) {
     ["termine", "tour"].forEach((t) => set.add(t));
@@ -1348,6 +1353,7 @@ async function renderCustomerPage(meta) {
     section.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   tile("Telefonat eintragen", "Ergebnis, Wiedervorlage oder Termin", () => callFirm(meta), "primary-tile");
+  tile("Buchungslink senden", "Kunde bucht selbst bei Calendly – per E-Mail, WhatsApp, SMS, QR", () => openSendDialog(meta));
   tile("Besuchsbericht", "Besuch eintragen", () => {
     const form = visitControls.querySelector(".visit-form");
     reveal(visitCard, form);
@@ -1812,6 +1818,30 @@ function buildUserCard(u) {
   if (u.role === "owner") finLbl.classList.add("hidden");
   card.appendChild(finLbl);
 
+  // Buchungslink (Calendly): Kennung je Person; beim Admin zusaetzlich der
+  // Calendly-Link, ueber den alle Termine gebucht werden.
+  let calInput = null;
+  if (u.role === "owner") {
+    const calLabel = document.createElement("label");
+    calLabel.className = "user-card-label";
+    calLabel.textContent = "Calendly-Link (alle Buchungslinks zeigen hierauf)";
+    calInput = document.createElement("input");
+    calInput.type = "url";
+    calInput.value = u.calendlyUrl || "";
+    calInput.placeholder = "https://calendly.com/dein-name/termin";
+    calLabel.appendChild(calInput);
+    card.appendChild(calLabel);
+  }
+  const utmLabel = document.createElement("label");
+  utmLabel.className = "user-card-label";
+  utmLabel.textContent = "Kennung im Buchungslink (utm_source)";
+  const utmInput = document.createElement("input");
+  utmInput.type = "text";
+  utmInput.value = u.utmSource || "";
+  utmInput.placeholder = partnerSource({ ...u, utmSource: "" }) + " (automatisch aus dem Namen)";
+  utmLabel.appendChild(utmInput);
+  card.appendChild(utmLabel);
+
   const saveBtn = document.createElement("button");
   saveBtn.type = "button";
   saveBtn.className = "primary";
@@ -1824,11 +1854,19 @@ function buildUserCard(u) {
       status.textContent = "Bitte einen Namen eintragen.";
       return;
     }
+    if (calInput && calInput.value.trim() && !isCalendlyUrl(calInput.value)) {
+      status.textContent = "Der Calendly-Link muss mit https://calendly.com/ beginnen.";
+      return;
+    }
     saveBtn.disabled = true;
     status.textContent = "Speichere …";
     try {
       const functions = boxes.filter((b) => b.checked).map((b) => b.value);
-      await updateUserProfile(u.uid, { name, functions, financialsAccess: finCb.checked });
+      const extra = { utmSource: utmInput.value.trim() };
+      if (calInput) extra.calendlyUrl = calInput.value.trim();
+      await updateUserProfile(u.uid, { name, functions, financialsAccess: finCb.checked, ...extra });
+      Object.assign(u, extra);
+      resetCalendlyCache();
       u.name = name;
       u.functions = functions;
       status.textContent = "Gespeichert: " + name + (functions.length ? " – " + functions.map(functionLabel).join(", ") : " – keine Funktion");
