@@ -2,7 +2,7 @@
  * Login/Daten: Firebase (Authentication + Firestore).
  * Geokodierung via OpenStreetMap Nominatim, Routing/Distanzmatrix via OSRM (project-osrm.org).
  */
-import { onAuthChange, login, logout, ensureUserDoc } from "./js/firebase-app.js?v=20261230a";
+import { onAuthChange, login, logout, ensureUserDoc } from "./js/firebase-app.js?v=20261231a";
 import {
   subscribeCustomers,
   addCustomer,
@@ -36,9 +36,9 @@ import {
   rebuildKeysAndPools,
   excludeFirms,
   restoreFirms,
-} from "./js/data-store.js?v=20261230a";
-import { FUNCTIONS, functionLabel, normalizeFunctions } from "./js/roles.js?v=20261230a";
-import { parseNorthDataCsv, decodeCsvBytes } from "./js/northdata-import.js?v=20261230a";
+} from "./js/data-store.js?v=20261231a";
+import { FUNCTIONS, functionLabel, normalizeFunctions } from "./js/roles.js?v=20261231a";
+import { parseNorthDataCsv, decodeCsvBytes } from "./js/northdata-import.js?v=20261231a";
 import {
   initCalls,
   onCustomersChanged,
@@ -48,12 +48,12 @@ import {
   buildFirmActivitySection,
   firmStatusHtml,
   callFirm,
-} from "./js/calls-ui.js?v=20261230a";
-import { initAppointments, onEnterApptView, renderApptStats, refreshTileCount } from "./js/appointments-ui.js?v=20261230a";
-import { buildIndex, addToIndex, findMatches, findDuplicateGroups, buildDedupKeys } from "./js/dedup.js?v=20261230a";
-import { pickSaying } from "./js/sayings.js?v=20261230a";
-import { TAG_OPTIONS } from "./js/tags.js?v=20261230a";
-import { initCalendly, initCalendlyOverlay, renderTerminlinkView, openSendDialog, resetCalendlyCache, isCalendlyUrl, partnerSource } from "./js/calendly.js?v=20261230a";
+} from "./js/calls-ui.js?v=20261231a";
+import { initAppointments, onEnterApptView, renderApptStats, refreshTileCount } from "./js/appointments-ui.js?v=20261231a";
+import { buildIndex, addToIndex, findMatches, findDuplicateGroups, buildDedupKeys } from "./js/dedup.js?v=20261231a";
+import { pickSaying } from "./js/sayings.js?v=20261231a";
+import { TAG_OPTIONS } from "./js/tags.js?v=20261231a";
+import { initCalendly, initCalendlyOverlay, renderTerminlinkView, openSendDialog, resetCalendlyCache, isCalendlyUrl, partnerSource } from "./js/calendly.js?v=20261231a";
 
 const NOMINATIM_URL = "https://nominatim.openstreetmap.org/search";
 const OSRM_TABLE_URL = "https://router.project-osrm.org/table/v1/driving/";
@@ -1094,7 +1094,7 @@ const VIEW_TITLES = {
   home: "",
   anrufen: "Anrufen",
   termine: "Meine Termine",
-  terminlink: "Mein Buchungslink",
+  terminlink: "Termin im Kalender",
   suche: "Firma suchen",
   neu: "Neue Firma",
   tour: "Tour planen",
@@ -1353,7 +1353,7 @@ async function renderCustomerPage(meta) {
     section.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   tile("Telefonat eintragen", "Ergebnis, Wiedervorlage oder Termin", () => callFirm(meta), "primary-tile");
-  tile("Buchungslink senden", "Kunde bucht selbst bei Calendly – per E-Mail, WhatsApp, SMS, QR", () => openSendDialog(meta));
+  tile("Termin im Kalender", "Freie Zeit eintragen oder dem Kunden zum Aussuchen schicken", () => openSendDialog(meta));
   tile("Besuchsbericht", "Besuch eintragen", () => {
     const form = visitControls.querySelector(".visit-form");
     reveal(visitCard, form);

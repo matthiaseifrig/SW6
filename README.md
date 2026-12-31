@@ -338,7 +338,7 @@ Das Skript überschreibt beide Dateien im `data/`-Ordner.
 ## Buchungslink (Calendly) mit UTM-Kennung
 
 Alle Termine laufen über **einen** Calendly-Link (den des Admins). Jede Person bekommt daraus unter
-**Mein Buchungslink** ihren eigenen Link mit UTM-Parametern, damit in Calendly sichtbar ist, wer den Termin gebracht hat
+**Termin im Kalender** ihren eigenen Link mit UTM-Parametern, damit in Calendly sichtbar ist, wer den Termin gebracht hat
 (Calendly: Kalender → Filter → „Tracking IDs“, CSV-Export). Keine Schnittstelle, kein Webhook; nur Links.
 
 - Einrichten: Admin trägt unter **Benutzer** bei seinem eigenen Eintrag den Calendly-Link ein (`users/{uid}.calendlyUrl`).
@@ -346,7 +346,10 @@ Alle Termine laufen über **einen** Calendly-Link (den des Admins). Jede Person 
 - `utm_medium` = Weg (`signatur`, `link`, `qr`, `email`, `whatsapp`, `sms`, `crm`), `utm_campaign` = `gbvm-partner`,
   `utm_term` = Funktion (`presales`, `werber`, `makler`), `utm_content` = Firma (nur bei „Buchungslink senden“ auf der Firmenseite).
 - „Buchungslink senden“ füllt Name und E-Mail des Kunden vor (Calendly-Parameter `name`, `email`).
-- Code: `js/calendly.js`.
+- Partner sehen keine Fachbegriffe: Kachel **Termin im Kalender**, gelber Knopf im Telefonat/Folgetermin, Dialog auf der Firmenseite.
+- **Termin-Knopf fürs Handy:** `termin.html?c=<calendly-pfad>&p=<utm_source>&t=<funktion>&n=<Name>` – ohne Anmeldung, mit Anleitung „Zum Home-Bildschirm“.
+  Der Admin schickt ihn unter „Termin im Kalender“ → „Einrichtung für die Partner“ per WhatsApp/E-Mail.
+- Code: `js/calendly.js`, `termin.html`.
 
 ## Handbücher im CRM
 

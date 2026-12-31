@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Termin</title>
+<!-- Termin-Knopf fuers Handy: oeffnet den Kalender (Calendly) von Matthias
+     Eifrig mit der Kennung der Person (UTM). Braucht keine Anmeldung.
+     Aufbau des Links: termin.html?c=<calendly-pfad>&p=<utm_source>&t=<utm_term>&n=<Name>
+     Wird im CRM unter "Termin eintragen" erzeugt (js/calendly.js). -->
+<meta name="apple-mobile-web-app-title" content="Termin">
+<meta name="application-name" content="Termin">
+<meta name="theme-color" content="#1d334e">
+<link rel="apple-touch-icon" href="assets/termin-icon-180.png">
+<link rel="icon" href="assets/termin-icon-192.png">
+<link rel="manifest" href="termin.webmanifest">
+<style>
+@font-face { font-family: Montserrat; font-weight: 500; font-display: swap; src: url("vendor/fonts/montserrat-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: Montserrat; font-weight: 700; font-display: swap; src: url("vendor/fonts/montserrat-latin-700-normal.woff2") format("woff2"); }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Montserrat, Arial, sans-serif; font-weight: 500; color: #1d334e; background: #f3f5f8; font-size: 20px; line-height: 1.45; }
+header { background: #1d334e; color: #fff; padding: 18px 20px; display: flex; align-items: center; gap: 14px; }
+header img { width: 64px; height: 64px; }
+header .t { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+header .n { font-size: 1.15rem; font-weight: 700; }
+main { max-width: 560px; margin: 0 auto; padding: 22px 18px 40px; display: grid; gap: 18px; }
+.big { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 96px; padding: 18px; border: 0; font: inherit; font-weight: 700; font-size: 1.45rem; text-decoration: none; cursor: pointer; }
+.big.gold { background: #ffb300; color: #1d334e; }
+.big.navy { background: #fff; color: #1d334e; border: 3px solid #1d334e; font-size: 1.2rem; min-height: 80px; }
+.big svg { width: 40px; height: 40px; flex: none; }
+p { margin: 0; }
+.hint { font-size: 1rem; color: #3f5370; }
+#qr { display: none; background: #fff; padding: 18px; text-align: center; border: 1px solid #d5dbe3; }
+#qr.on { display: block; }
+#qr svg { width: 100%; max-width: 320px; height: auto; }
+#qr p { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+details { background: #fff; border: 1px solid #d5dbe3; padding: 14px 16px; }
+summary { font-weight: 700; cursor: pointer; font-size: 1.05rem; }
+ol { padding-left: 1.4em; margin: 12px 0 0; }
+li { margin-bottom: 10px; }
+.err { background: #fff3cd; border: 1px solid #ffb300; padding: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/gbvm-logo-weiss.svg" alt="G.B.V.M.">
+  <div><div class="t">G.B.V.M. GmbH</div><div class="n" id="who">Termin eintragen</div></div>
+</header>
+<main id="main">
+  <a class="big gold" id="go" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="1"/><path d="M16 2v4M8 2v4M3 10h18M12 14v5M9.5 16.5h5"/></svg>
+    Termin eintragen
+  </a>
+  <p class="hint" id="host">Es öffnet sich der Kalender. Dort eine freie Zeit antippen und die Angaben des Kunden eintragen.</p>
+
+  <button type="button" class="big navy" id="qrbtn">Kunde bucht selbst:<br>Code zum Scannen zeigen</button>
+  <div id="qr"><p>Bitte mit der Handy-Kamera scannen</p><div id="qrsvg"></div></div>
+
+  <details id="howto" open>
+    <summary>Diesen Knopf aufs Handy legen</summary>
+    <p style="margin-top:12px"><b>iPhone:</b></p>
+    <ol>
+      <li>Unten in der Mitte auf das Teilen-Zeichen tippen (Viereck mit Pfeil nach oben).</li>
+      <li>Nach unten wischen und <b>„Zum Home-Bildschirm“</b> antippen.</li>
+      <li>Oben rechts <b>„Hinzufügen“</b> antippen.</li>
+    </ol>
+    <p><b>Android (Samsung und andere):</b></p>
+    <ol>
+      <li>Oben rechts auf die drei Punkte tippen.</li>
+      <li><b>„Zum Startbildschirm hinzufügen“</b> antippen.</li>
+      <li><b>„Hinzufügen“</b> antippen.</li>
+    </ol>
+    <p>Danach liegt auf Ihrem Handy ein Knopf <b>„Termin“</b>. Einmal antippen – fertig.</p>
+  </details>
+</main>
+<script src="vendor/qrcode/qrcode.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var path = q.get("c") || "";
+  var main = document.getElementById("main");
+  if (!/^[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+){0,2}$/.test(path)) {
+    main.innerHTML = '<p class="err">Dieser Knopf ist noch nicht eingerichtet. Bitte bei Matthias Eifrig melden.</p>';
+    return;
+  }
+  var clean = function (s, n) { return String(s || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, n || 60); };
+  var source = clean(q.get("p")) || "partner";
+  var term = clean(q.get("t"));
+  var name = String(q.get("n") || "").slice(0, 60);
+  if (name) document.getElementById("who").textContent = "Termin-Knopf von " + name;
+  function link(medium) {
+    var parts = [["utm_source", source], ["utm_medium", medium], ["utm_campaign", "gbvm-partner"]];
+    if (term) parts.push(["utm_term", term]);
+    return "https://calendly.com/" + path + "?" + parts.map(function (p) { return p[0] + "=" + encodeURIComponent(p[1]); }).join("&");
+  }
+  document.getElementById("go").href = link("handy");
+  document.getElementById("qrbtn").addEventListener("click", function () {
+    var box = document.getElementById("qr");
+    if (!box.dataset.done) {
+      try {
+        var qr = window.qrcode(0, "M");
+        qr.addData(link("qr"));
+        qr.make();
+        document.getElementById("qrsvg").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2 });
+      } catch (e) {}
+      box.dataset.done = "1";
+    }
+    box.classList.toggle("on");
+    if (box.classList.contains("on")) box.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  // Vom Home-Bildschirm gestartet? Dann die Anleitung zuklappen lassen.
+  if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) {
+    document.getElementById("howto").style.display = "none";
+  }
+})();
+</script>
+</body>
+</html>
