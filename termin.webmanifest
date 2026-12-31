@@ -1,0 +1,11 @@
+{
+  "name": "Termin – G.B.V.M.",
+  "short_name": "Termin",
+  "display": "browser",
+  "background_color": "#1d334e",
+  "theme_color": "#1d334e",
+  "icons": [
+    { "src": "assets/termin-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/termin-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

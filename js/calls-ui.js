@@ -14,9 +14,9 @@ import {
   assignFirms,
   listUsers,
   inPoolOf,
-} from "./data-store.js?v=20261230a";
-import { sumTermingeld, channelButtons, TERMINGELD_HINT } from "./termingeld.js?v=20261230a";
-import { openSendDialog } from "./calendly.js?v=20261230a";
+} from "./data-store.js?v=20261231a";
+import { sumTermingeld, channelButtons, TERMINGELD_HINT } from "./termingeld.js?v=20261231a";
+import { openSendDialog, openCalendlyFor } from "./calendly.js?v=20261231a";
 
 let ctx = null;
 const els = {};
@@ -586,11 +586,13 @@ async function renderAppointmentForm(area) {
     '<p class="call-step">1. Worum geht es?</p><div class="choice-row" id="appt-type"></div>' +
     '<p class="call-step">2. Für wen?</p><div class="choice-row" id="appt-for"><p class="hint">Bitte zuerst oben wählen, worum es geht.</p></div>' +
     '<p class="call-step">3. Wann?</p>' +
+    '<button type="button" class="cal-big gold" id="appt-calendly">Freie Zeit im Kalender suchen und eintragen</button>' +
+    '<p class="hint">Danach hier Datum und Uhrzeit eintragen.</p>' +
     '<div class="call-field-row"><label class="call-field"><span>Datum</span><input type="date" id="appt-date" min="' + todayIso() + '"></label>' +
     '<label class="call-field"><span>Uhrzeit</span><input type="time" id="appt-time" step="900"></label></div>' +
     '<label class="call-field"><span>Ansprechpartner vor Ort</span><input type="text" id="appt-contact" value="' + esc(spokeWith()) + '"></label>' +
     '<p class="call-step">4. Wie vereinbart?</p><div id="appt-channel"></div>' +
-    '<p class="hint cal-alt">Kunde möchte selbst eine Zeit aussuchen? <button type="button" class="link-btn" id="appt-sendlink">Buchungslink senden</button></p>' +
+    '<p class="hint cal-alt">Kunde möchte sich selbst eine Zeit aussuchen? <button type="button" class="link-btn" id="appt-sendlink">Termin zum Aussuchen schicken</button></p>' +
     '<div class="call-subform-actions"><button type="button" class="primary big-btn" id="appt-save">Termin speichern</button>' +
     '<button type="button" class="link-btn" id="appt-cancel">Zurück</button></div>';
   area.appendChild(form);
@@ -636,6 +638,7 @@ async function renderAppointmentForm(area) {
   }
 
   form.querySelector("#appt-cancel").addEventListener("click", () => renderResultButtons(area));
+  form.querySelector("#appt-calendly").addEventListener("click", () => openCalendlyFor(call.current, form.querySelector("#appt-contact").value.trim()));
   form.querySelector("#appt-sendlink").addEventListener("click", () => openSendDialog(call.current, { contact: spokeWith() }));
   form.querySelector("#appt-save").addEventListener("click", async () => {
     const date = form.querySelector("#appt-date").value;

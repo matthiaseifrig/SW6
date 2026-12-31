@@ -1441,3 +1441,11 @@ footer .data-notice,
 .cal-alt { margin: 0.6rem 0 0; }
 .cal-alt .link-btn { font-size: inherit; padding: 0; }
 @media print { #terminlink-panel, #cal-overlay { display: none !important; } }
+.cal-big { display: block; width: 100%; min-height: 80px; padding: 1rem 1.2rem; border: 0; font: inherit; font-weight: 700; font-size: 1.35rem; cursor: pointer; text-align: center; }
+.cal-big.gold { background: var(--brand-gold); color: var(--brand-navy); }
+.cal-big.navy { background: #fff; color: var(--brand-navy); border: 3px solid var(--brand-navy); }
+.cal-big:hover { filter: brightness(0.96); }
+.call-subform .cal-big { margin: 0.4rem 0; }
+.cal-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.cal-btns button { min-height: 44px; font-size: 0.95rem; }
+#cal-box .cal-big { margin: 0.6rem 0 0.3rem; }

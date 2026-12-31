@@ -2,9 +2,10 @@
 // durchgefuehrt / verschoben / abgesagt eintragen, Ergebnis erfassen
 // (Mitglied gewonnen bzw. Abschluss + Sparte), Folgetermin Werber ->
 // Makler vereinbaren. Dazu die Auswertung "Termine & Ergebnisse".
-import { getAppointmentsFor, getAppointmentsSetBy, updateAppointment, createAppointment, fsIncrement, fsArrayUnion, FsTimestamp } from "./data-store.js?v=20261230a";
-import { periodStart, toDate, deDate, esc, todayIso, addDaysIso, TYPE_LABELS, STATUS_LABELS, telHref, loadUsers } from "./calls-ui.js?v=20261230a";
-import { sumTermingeld, channelButtons, TERMINGELD_HINT, CHANNEL_TEXT, apptChannel } from "./termingeld.js?v=20261230a";
+import { getAppointmentsFor, getAppointmentsSetBy, updateAppointment, createAppointment, fsIncrement, fsArrayUnion, FsTimestamp } from "./data-store.js?v=20261231a";
+import { periodStart, toDate, deDate, esc, todayIso, addDaysIso, TYPE_LABELS, STATUS_LABELS, telHref, loadUsers } from "./calls-ui.js?v=20261231a";
+import { sumTermingeld, channelButtons, TERMINGELD_HINT, CHANNEL_TEXT, apptChannel } from "./termingeld.js?v=20261231a";
+import { openCalendlyFor } from "./calendly.js?v=20261231a";
 
 // Kennzahlen Werber (nur Uebersicht, keine Abrechnung) - wie bisher in
 // der App und im BdSt-Vertriebscockpit hinterlegt.
@@ -352,6 +353,13 @@ async function renderDoneForm(area) {
       row.appendChild(b);
     });
     fuBox.appendChild(row);
+    const calBtn = document.createElement("button");
+    calBtn.type = "button";
+    calBtn.className = "cal-big gold";
+    calBtn.textContent = "Freie Zeit im Kalender suchen und eintragen";
+    calBtn.addEventListener("click", () => openCalendlyFor({ id: a.customerId, unternehmen: a.firmName }, a.contactName));
+    fuBox.appendChild(calBtn);
+    fuBox.insertAdjacentHTML("beforeend", '<p class="hint">Danach hier Datum und Uhrzeit eintragen.</p>');
     fuBox.insertAdjacentHTML(
       "beforeend",
       '<div class="call-field-row"><label class="call-field"><span>Datum</span><input type="date" id="fu-date" min="' + todayIso() + '"></label>' +
